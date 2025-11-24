@@ -1,9 +1,15 @@
 import express from "express";
-import { outcomes } from "./outcomes.js"; 
+import { outcomes } from "./outcomes.js"
 import cors from "cors";
 
 const app = express();
-app.use(cors());
+const cors= require("cors");
+const corsOptions={
+    origin: "*",
+    credentials: true,
+}
+app.use(cors(corsOptions));
+
 app.use(express.json()); // parse JSON bodies
 
 const TOTAL_DROPS = 16;
