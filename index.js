@@ -3,7 +3,7 @@ import { outcomes } from "./outcomes.js"
 import cors from "cors";
 
 const app = express();
-const cors= require("cors");
+
 const corsOptions={
     origin: "*",
     credentials: true,
@@ -58,10 +58,10 @@ app.post("/game", (req, res) => {
 });
 
 
-const PORT= process.env.PORT;
+const PORT= process.env.PORT || 3000 ;
 app.listen(PORT,()=>{
     console.log(`Server is runing on ${PORT}`);
 });
 
 
-
+export default app;
